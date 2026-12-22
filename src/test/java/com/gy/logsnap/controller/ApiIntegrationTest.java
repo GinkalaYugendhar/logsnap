@@ -244,7 +244,7 @@ class ApiIntegrationTest {
                         "endDate", monday.plusDays(9).toString(), "reason", "x")).header("Authorization", employee))
                 .andExpect(status().isBadRequest());
 
-        mvc.perform(get("/api/leaves/balances").header("Authorization", employee))
+        mvc.perform(get("/api/leaves/balances").param("year", String.valueOf(monday.getYear())).header("Authorization", employee))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[?(@.leaveType=='CASUAL')].pending").value(2))
                 .andExpect(jsonPath("$[?(@.leaveType=='CASUAL')].available").value(10));
