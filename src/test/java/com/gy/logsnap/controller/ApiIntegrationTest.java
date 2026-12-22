@@ -244,7 +244,8 @@ class ApiIntegrationTest {
                         "endDate", monday.plusDays(9).toString(), "reason", "x")).header("Authorization", employee))
                 .andExpect(status().isBadRequest());
 
-        mvc.perform(get("/api/leaves/balances").param("year", String.valueOf(monday.getYear()))
+        mvc.perform(get("/api/leaves/balances")
+                .param("year", String.valueOf(monday.getYear()))
                 .header("Authorization", employee))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[?(@.leaveType=='CASUAL')].pending").value(2))
@@ -254,9 +255,13 @@ class ApiIntegrationTest {
                 .andExpect(status().isOk()).andExpect(jsonPath("$.status").value("APPROVED"));
         mvc.perform(post("/api/admin/leaves/" + id + "/reject").header("Authorization", admin)).andExpect(status().isConflict());
 
-        mvc.perform(get("/api/leaves/balances").header("Authorization", employee))
-                .andExpect(jsonPath("$[?(@.leaveType=='CASUAL')].used").value(2))
-                .andExpect(jsonPath("$[?(@.leaveType=='CASUAL')].pending").value(0));
+        mvc.perform(get("/api/leaves/balances")
+                .param("year", String.valueOf(monday.getYear()))
+                .header("Authorization", employee))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$[?(@.leaveType=='CASUAL')].used").value(2))
+            .andExpect(jsonPath("$[?(@.leaveType=='CASUAL')].pending").value(0))
+            .andExpect(jsonPath("$[?(@.leaveType=='CASUAL')].available").value(10));
     }
 
     @Test
