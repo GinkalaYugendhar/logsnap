@@ -1,0 +1,23 @@
+# Build output
+target/
+frontend/dist/
+frontend/node_modules/
+src/main/resources/static/
+
+# Local data and secrets
+data/
+*.mv.db
+*.trace.db
+.env
+.env.*
+!.env.example
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+*.log
+
+# Coverage
+frontend/coverage/
